@@ -895,7 +895,7 @@ void build_pool_with_OBL()
             swapin_gain = 0.0;
             for(int i = 0; i < nbr_v; i++)
                 if(improved_sol[i] != swapout_v)
-                    swapin_gain += diversity_edge(improved_sol[i], swapin_v];
+                    swapin_gain += diversity_edge(improved_sol[i], swapin_v);
 
             // swap
             vertex[swapin_v] = 1;
