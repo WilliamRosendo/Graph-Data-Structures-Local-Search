@@ -4,7 +4,7 @@
 # Instâncias MWIS - AWS Open Data
 # ==========================================================
 
-INST_DIR := $(CURDIR)/instancias_mwis
+INST_DIR := /home/optlab/SharedSSD/mwis-instances/mwis-vr-instances
 BUCKET := s3://mwis-vr-instances
 
 # Instância padrão (pode ser alterada na linha de comando)
@@ -269,8 +269,12 @@ tudo:
 	@echo "ETAPA 1: Verificando ambiente..."
 	@$(MAKE) preparar
 
-	@echo "ETAPA 2: Baixando instancias..."
-	@$(MAKE) download-all
+	@if ls "$(INST_DIR)"/*/conflict_graph.txt >/dev/null 2>&1 || ls "$(INST_DIR)"/*.tar.gz >/dev/null 2>&1; then \
+		echo "ETAPA 2: Instancias ja presentes em $(INST_DIR), pulando download..."; \
+	else \
+		echo "ETAPA 2: Baixando instancias..."; \
+		$(MAKE) download-all; \
+	fi
 
 	@echo "ETAPA 3: Descompactando instancias..."
 	@$(MAKE) extract-all
